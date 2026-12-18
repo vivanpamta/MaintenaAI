@@ -1,0 +1,119 @@
+{
+  "phase": "3A",
+  "dataset_path": "ml/data/raw/ai4i2020.csv",
+  "dataset_sha256": "ffc3c28f35b1a1636eacd2bf46aca0ff5e795b4a8eb934309c5819079e9b5a18",
+  "random_seed": 42,
+  "split_ratios": {
+    "train": 0.6,
+    "validation": 0.2,
+    "test": 0.2
+  },
+  "target_column": "Machine failure",
+  "feature_columns": [
+    "Type",
+    "Air temperature",
+    "Process temperature",
+    "Rotational speed",
+    "Torque",
+    "Tool wear"
+  ],
+  "categorical_features": [
+    "Type"
+  ],
+  "numeric_features": [
+    "Air temperature",
+    "Process temperature",
+    "Rotational speed",
+    "Torque",
+    "Tool wear"
+  ],
+  "excluded_identifier_columns": [
+    "UID",
+    "Product ID"
+  ],
+  "excluded_leakage_columns": [
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "preprocessing_config": {
+    "transformer": "ColumnTransformer",
+    "categorical_steps": [
+      "SimpleImputer(strategy='most_frequent')",
+      "OneHotEncoder(handle_unknown='ignore', sparse_output=False)"
+    ],
+    "numeric_steps": [
+      "SimpleImputer(strategy='median')",
+      "StandardScaler()"
+    ],
+    "remainder": "drop",
+    "fitted_on": "train_only",
+    "fitted_sample_count": 6000,
+    "transformed_feature_count": 8,
+    "transformed_feature_names": [
+      "cat__Type_H",
+      "cat__Type_L",
+      "cat__Type_M",
+      "num__Air temperature",
+      "num__Process temperature",
+      "num__Rotational speed",
+      "num__Torque",
+      "num__Tool wear"
+    ]
+  },
+  "splits": {
+    "total": {
+      "row_count": 10000,
+      "dataset_share_pct": 100.0,
+      "healthy_count": 9661,
+      "failure_count": 339,
+      "healthy_pct": 96.61,
+      "failure_pct": 3.39
+    },
+    "train": {
+      "row_count": 6000,
+      "dataset_share_pct": 60.0,
+      "healthy_count": 5797,
+      "failure_count": 203,
+      "healthy_pct": 96.6167,
+      "failure_pct": 3.3833
+    },
+    "validation": {
+      "row_count": 2000,
+      "dataset_share_pct": 20.0,
+      "healthy_count": 1932,
+      "failure_count": 68,
+      "healthy_pct": 96.6,
+      "failure_pct": 3.4
+    },
+    "test": {
+      "row_count": 2000,
+      "dataset_share_pct": 20.0,
+      "healthy_count": 1932,
+      "failure_count": 68,
+      "healthy_pct": 96.6,
+      "failure_pct": 3.4
+    }
+  },
+  "checks": {
+    "schema_valid": true,
+    "no_missing_values": true,
+    "no_excluded_columns_in_features": true,
+    "no_row_overlap": true,
+    "deterministic_split": true,
+    "fitted_on_train_only": true,
+    "test_set_untouched_during_fit": true
+  },
+  "environment": {
+    "python_version": "3.12.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "library_versions": {
+      "scikit-learn": "1.6.1",
+      "pandas": "2.3.3",
+      "numpy": "2.2.6",
+      "joblib": "1.6.0"
+    }
+  }
+}

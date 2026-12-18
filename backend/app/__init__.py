@@ -1,0 +1,1 @@
+"""MaintenaAI FastAPI backend package."""

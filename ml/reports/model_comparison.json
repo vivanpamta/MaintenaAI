@@ -1,0 +1,222 @@
+{
+  "phase": "3B",
+  "timestamp_utc": "2026-12-18T09:47:19.705847+00:00",
+  "dataset_path": "ml/data/raw/ai4i2020.csv",
+  "dataset_sha256": "ffc3c28f35b1a1636eacd2bf46aca0ff5e795b4a8eb934309c5819079e9b5a18",
+  "random_seed": 42,
+  "target_column": "Machine failure",
+  "feature_columns": [
+    "Type",
+    "Air temperature",
+    "Process temperature",
+    "Rotational speed",
+    "Torque",
+    "Tool wear"
+  ],
+  "excluded_columns": [
+    "UID",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "test_set_accessed": false,
+  "splits": {
+    "train_rows": 6000,
+    "train_failures": 203,
+    "validation_rows": 2000,
+    "validation_failures": 68,
+    "validation_failure_pct": 3.4
+  },
+  "environment": {
+    "scikit_learn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  },
+  "models": [
+    {
+      "model_name": "Logistic Regression",
+      "estimator_class": "LogisticRegression",
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 1000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.9705,
+        "precision": 0.7647,
+        "recall": 0.1912,
+        "f1": 0.3059,
+        "roc_auc": 0.8792,
+        "pr_auc": 0.4054,
+        "confusion_matrix": {
+          "tn": 1928,
+          "fp": 4,
+          "fn": 55,
+          "tp": 13
+        },
+        "false_negatives": 55,
+        "false_positives": 4
+      }
+    },
+    {
+      "model_name": "Decision Tree",
+      "estimator_class": "DecisionTreeClassifier",
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "metrics": {
+        "accuracy": 0.973,
+        "precision": 0.6094,
+        "recall": 0.5735,
+        "f1": 0.5909,
+        "roc_auc": 0.7803,
+        "pr_auc": 0.364,
+        "confusion_matrix": {
+          "tn": 1907,
+          "fp": 25,
+          "fn": 29,
+          "tp": 39
+        },
+        "false_negatives": 29,
+        "false_positives": 25
+      }
+    },
+    {
+      "model_name": "Random Forest",
+      "estimator_class": "RandomForestClassifier",
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.9815,
+        "precision": 0.9429,
+        "recall": 0.4853,
+        "f1": 0.6408,
+        "roc_auc": 0.9618,
+        "pr_auc": 0.7679,
+        "confusion_matrix": {
+          "tn": 1930,
+          "fp": 2,
+          "fn": 35,
+          "tp": 33
+        },
+        "false_negatives": 35,
+        "false_positives": 2
+      }
+    },
+    {
+      "model_name": "Gradient Boosting",
+      "estimator_class": "GradientBoostingClassifier",
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "criterion": "friedman_mse",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.9825,
+        "precision": 0.8235,
+        "recall": 0.6176,
+        "f1": 0.7059,
+        "roc_auc": 0.9769,
+        "pr_auc": 0.7449,
+        "confusion_matrix": {
+          "tn": 1923,
+          "fp": 9,
+          "fn": 26,
+          "tp": 42
+        },
+        "false_negatives": 26,
+        "false_positives": 9
+      }
+    }
+  ],
+  "strongest_candidate": {
+    "candidate_model": "Random Forest",
+    "selection_criterion": "Primary: Validation PR-AUC; Tie-breakers: Validation F1, Validation Recall",
+    "validation_metrics": {
+      "accuracy": 0.9815,
+      "precision": 0.9429,
+      "recall": 0.4853,
+      "f1": 0.6408,
+      "roc_auc": 0.9618,
+      "pr_auc": 0.7679,
+      "confusion_matrix": {
+        "tn": 1930,
+        "fp": 2,
+        "fn": 35,
+        "tp": 33
+      },
+      "false_negatives": 35,
+      "false_positives": 2
+    },
+    "status": "Candidate for Phase 3C experiments (NOT final production model)"
+  },
+  "plots": [
+    "01_validation_metrics_comparison.png",
+    "02_validation_pr_curves.png",
+    "03_validation_roc_curves.png",
+    "04_validation_confusion_matrices.png"
+  ]
+}

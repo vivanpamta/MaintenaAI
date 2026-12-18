@@ -1,0 +1,655 @@
+{
+  "phase": "3C",
+  "timestamp_utc": "2026-12-18T09:51:04.912438+00:00",
+  "dataset_path": "ml/data/raw/ai4i2020.csv",
+  "dataset_sha256": "ffc3c28f35b1a1636eacd2bf46aca0ff5e795b4a8eb934309c5819079e9b5a18",
+  "random_seed": 42,
+  "classification_threshold": 0.5,
+  "target_column": "Machine failure",
+  "excluded_columns": [
+    "UID",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "test_set_accessed": false,
+  "experiments": {
+    "A": {
+      "name": "Original (6 features)",
+      "feature_columns": [
+        "Type",
+        "Air temperature",
+        "Process temperature",
+        "Rotational speed",
+        "Torque",
+        "Tool wear"
+      ],
+      "engineered_features": []
+    },
+    "B": {
+      "name": "Engineered (6 + 2 features)",
+      "feature_columns": [
+        "Type",
+        "Air temperature",
+        "Process temperature",
+        "Rotational speed",
+        "Torque",
+        "Tool wear",
+        "temp_diff_k",
+        "power_proxy_w"
+      ],
+      "engineered_features": {
+        "temp_diff_k": "Process temperature - Air temperature",
+        "power_proxy_w": "Torque * Rotational speed"
+      }
+    }
+  },
+  "splits": {
+    "train_rows": 6000,
+    "train_failures": 203,
+    "validation_rows": 2000,
+    "validation_failures": 68
+  },
+  "environment": {
+    "scikit_learn": "1.6.1",
+    "pandas": "2.3.3",
+    "numpy": "2.2.6"
+  },
+  "runs": [
+    {
+      "experiment": "A",
+      "experiment_label": "Original (6 features)",
+      "model_name": "Logistic Regression",
+      "estimator_class": "LogisticRegression",
+      "input_feature_count": 6,
+      "transformed_feature_count": 8,
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 1000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.9705,
+        "precision": 0.7647,
+        "recall": 0.1912,
+        "f1": 0.3059,
+        "roc_auc": 0.8792,
+        "pr_auc": 0.4054,
+        "confusion_matrix": {
+          "tn": 1928,
+          "fp": 4,
+          "fn": 55,
+          "tp": 13
+        },
+        "false_negatives": 55,
+        "false_positives": 4
+      }
+    },
+    {
+      "experiment": "A",
+      "experiment_label": "Original (6 features)",
+      "model_name": "Decision Tree",
+      "estimator_class": "DecisionTreeClassifier",
+      "input_feature_count": 6,
+      "transformed_feature_count": 8,
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "metrics": {
+        "accuracy": 0.973,
+        "precision": 0.6094,
+        "recall": 0.5735,
+        "f1": 0.5909,
+        "roc_auc": 0.7803,
+        "pr_auc": 0.364,
+        "confusion_matrix": {
+          "tn": 1907,
+          "fp": 25,
+          "fn": 29,
+          "tp": 39
+        },
+        "false_negatives": 29,
+        "false_positives": 25
+      }
+    },
+    {
+      "experiment": "A",
+      "experiment_label": "Original (6 features)",
+      "model_name": "Random Forest",
+      "estimator_class": "RandomForestClassifier",
+      "input_feature_count": 6,
+      "transformed_feature_count": 8,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.9815,
+        "precision": 0.9429,
+        "recall": 0.4853,
+        "f1": 0.6408,
+        "roc_auc": 0.9618,
+        "pr_auc": 0.7679,
+        "confusion_matrix": {
+          "tn": 1930,
+          "fp": 2,
+          "fn": 35,
+          "tp": 33
+        },
+        "false_negatives": 35,
+        "false_positives": 2
+      }
+    },
+    {
+      "experiment": "A",
+      "experiment_label": "Original (6 features)",
+      "model_name": "Gradient Boosting",
+      "estimator_class": "GradientBoostingClassifier",
+      "input_feature_count": 6,
+      "transformed_feature_count": 8,
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "criterion": "friedman_mse",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.9825,
+        "precision": 0.8235,
+        "recall": 0.6176,
+        "f1": 0.7059,
+        "roc_auc": 0.9769,
+        "pr_auc": 0.7449,
+        "confusion_matrix": {
+          "tn": 1923,
+          "fp": 9,
+          "fn": 26,
+          "tp": 42
+        },
+        "false_negatives": 26,
+        "false_positives": 9
+      }
+    },
+    {
+      "experiment": "B",
+      "experiment_label": "Engineered (6 + 2 features)",
+      "model_name": "Logistic Regression",
+      "estimator_class": "LogisticRegression",
+      "input_feature_count": 8,
+      "transformed_feature_count": 10,
+      "hyperparameters": {
+        "C": 1.0,
+        "class_weight": null,
+        "dual": false,
+        "fit_intercept": true,
+        "intercept_scaling": 1,
+        "l1_ratio": null,
+        "max_iter": 1000,
+        "multi_class": "deprecated",
+        "n_jobs": null,
+        "penalty": "l2",
+        "random_state": 42,
+        "solver": "lbfgs",
+        "tol": 0.0001,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.9715,
+        "precision": 0.7619,
+        "recall": 0.2353,
+        "f1": 0.3596,
+        "roc_auc": 0.9019,
+        "pr_auc": 0.4693,
+        "confusion_matrix": {
+          "tn": 1927,
+          "fp": 5,
+          "fn": 52,
+          "tp": 16
+        },
+        "false_negatives": 52,
+        "false_positives": 5
+      }
+    },
+    {
+      "experiment": "B",
+      "experiment_label": "Engineered (6 + 2 features)",
+      "model_name": "Decision Tree",
+      "estimator_class": "DecisionTreeClassifier",
+      "input_feature_count": 8,
+      "transformed_feature_count": 10,
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "random_state": 42,
+        "splitter": "best"
+      },
+      "metrics": {
+        "accuracy": 0.9805,
+        "precision": 0.7377,
+        "recall": 0.6618,
+        "f1": 0.6977,
+        "roc_auc": 0.8267,
+        "pr_auc": 0.4997,
+        "confusion_matrix": {
+          "tn": 1916,
+          "fp": 16,
+          "fn": 23,
+          "tp": 45
+        },
+        "false_negatives": 23,
+        "false_positives": 16
+      }
+    },
+    {
+      "experiment": "B",
+      "experiment_label": "Engineered (6 + 2 features)",
+      "model_name": "Random Forest",
+      "estimator_class": "RandomForestClassifier",
+      "input_feature_count": 8,
+      "transformed_feature_count": 10,
+      "hyperparameters": {
+        "bootstrap": true,
+        "ccp_alpha": 0.0,
+        "class_weight": null,
+        "criterion": "gini",
+        "max_depth": null,
+        "max_features": "sqrt",
+        "max_leaf_nodes": null,
+        "max_samples": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "monotonic_cst": null,
+        "n_estimators": 100,
+        "n_jobs": -1,
+        "oob_score": false,
+        "random_state": 42,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.9885,
+        "precision": 0.9787,
+        "recall": 0.6765,
+        "f1": 0.8,
+        "roc_auc": 0.9622,
+        "pr_auc": 0.8468,
+        "confusion_matrix": {
+          "tn": 1931,
+          "fp": 1,
+          "fn": 22,
+          "tp": 46
+        },
+        "false_negatives": 22,
+        "false_positives": 1
+      }
+    },
+    {
+      "experiment": "B",
+      "experiment_label": "Engineered (6 + 2 features)",
+      "model_name": "Gradient Boosting",
+      "estimator_class": "GradientBoostingClassifier",
+      "input_feature_count": 8,
+      "transformed_feature_count": 10,
+      "hyperparameters": {
+        "ccp_alpha": 0.0,
+        "criterion": "friedman_mse",
+        "init": null,
+        "learning_rate": 0.1,
+        "loss": "log_loss",
+        "max_depth": 3,
+        "max_features": null,
+        "max_leaf_nodes": null,
+        "min_impurity_decrease": 0.0,
+        "min_samples_leaf": 1,
+        "min_samples_split": 2,
+        "min_weight_fraction_leaf": 0.0,
+        "n_estimators": 100,
+        "n_iter_no_change": null,
+        "random_state": 42,
+        "subsample": 1.0,
+        "tol": 0.0001,
+        "validation_fraction": 0.1,
+        "verbose": 0,
+        "warm_start": false
+      },
+      "metrics": {
+        "accuracy": 0.987,
+        "precision": 0.92,
+        "recall": 0.6765,
+        "f1": 0.7797,
+        "roc_auc": 0.9876,
+        "pr_auc": 0.87,
+        "confusion_matrix": {
+          "tn": 1928,
+          "fp": 4,
+          "fn": 22,
+          "tp": 46
+        },
+        "false_negatives": 22,
+        "false_positives": 4
+      }
+    }
+  ],
+  "per_model_comparison": [
+    {
+      "model_name": "Logistic Regression",
+      "A": {
+        "accuracy": 0.9705,
+        "precision": 0.7647,
+        "recall": 0.1912,
+        "f1": 0.3059,
+        "roc_auc": 0.8792,
+        "pr_auc": 0.4054,
+        "confusion_matrix": {
+          "tn": 1928,
+          "fp": 4,
+          "fn": 55,
+          "tp": 13
+        },
+        "false_negatives": 55,
+        "false_positives": 4
+      },
+      "B": {
+        "accuracy": 0.9715,
+        "precision": 0.7619,
+        "recall": 0.2353,
+        "f1": 0.3596,
+        "roc_auc": 0.9019,
+        "pr_auc": 0.4693,
+        "confusion_matrix": {
+          "tn": 1927,
+          "fp": 5,
+          "fn": 52,
+          "tp": 16
+        },
+        "false_negatives": 52,
+        "false_positives": 5
+      },
+      "deltas_b_minus_a": {
+        "accuracy": 0.001,
+        "precision": -0.0028,
+        "recall": 0.0441,
+        "f1": 0.0537,
+        "roc_auc": 0.0227,
+        "pr_auc": 0.0639,
+        "false_negatives": -3,
+        "false_positives": 1
+      }
+    },
+    {
+      "model_name": "Decision Tree",
+      "A": {
+        "accuracy": 0.973,
+        "precision": 0.6094,
+        "recall": 0.5735,
+        "f1": 0.5909,
+        "roc_auc": 0.7803,
+        "pr_auc": 0.364,
+        "confusion_matrix": {
+          "tn": 1907,
+          "fp": 25,
+          "fn": 29,
+          "tp": 39
+        },
+        "false_negatives": 29,
+        "false_positives": 25
+      },
+      "B": {
+        "accuracy": 0.9805,
+        "precision": 0.7377,
+        "recall": 0.6618,
+        "f1": 0.6977,
+        "roc_auc": 0.8267,
+        "pr_auc": 0.4997,
+        "confusion_matrix": {
+          "tn": 1916,
+          "fp": 16,
+          "fn": 23,
+          "tp": 45
+        },
+        "false_negatives": 23,
+        "false_positives": 16
+      },
+      "deltas_b_minus_a": {
+        "accuracy": 0.0075,
+        "precision": 0.1283,
+        "recall": 0.0883,
+        "f1": 0.1068,
+        "roc_auc": 0.0464,
+        "pr_auc": 0.1357,
+        "false_negatives": -6,
+        "false_positives": -9
+      }
+    },
+    {
+      "model_name": "Random Forest",
+      "A": {
+        "accuracy": 0.9815,
+        "precision": 0.9429,
+        "recall": 0.4853,
+        "f1": 0.6408,
+        "roc_auc": 0.9618,
+        "pr_auc": 0.7679,
+        "confusion_matrix": {
+          "tn": 1930,
+          "fp": 2,
+          "fn": 35,
+          "tp": 33
+        },
+        "false_negatives": 35,
+        "false_positives": 2
+      },
+      "B": {
+        "accuracy": 0.9885,
+        "precision": 0.9787,
+        "recall": 0.6765,
+        "f1": 0.8,
+        "roc_auc": 0.9622,
+        "pr_auc": 0.8468,
+        "confusion_matrix": {
+          "tn": 1931,
+          "fp": 1,
+          "fn": 22,
+          "tp": 46
+        },
+        "false_negatives": 22,
+        "false_positives": 1
+      },
+      "deltas_b_minus_a": {
+        "accuracy": 0.007,
+        "precision": 0.0358,
+        "recall": 0.1912,
+        "f1": 0.1592,
+        "roc_auc": 0.0004,
+        "pr_auc": 0.0789,
+        "false_negatives": -13,
+        "false_positives": -1
+      }
+    },
+    {
+      "model_name": "Gradient Boosting",
+      "A": {
+        "accuracy": 0.9825,
+        "precision": 0.8235,
+        "recall": 0.6176,
+        "f1": 0.7059,
+        "roc_auc": 0.9769,
+        "pr_auc": 0.7449,
+        "confusion_matrix": {
+          "tn": 1923,
+          "fp": 9,
+          "fn": 26,
+          "tp": 42
+        },
+        "false_negatives": 26,
+        "false_positives": 9
+      },
+      "B": {
+        "accuracy": 0.987,
+        "precision": 0.92,
+        "recall": 0.6765,
+        "f1": 0.7797,
+        "roc_auc": 0.9876,
+        "pr_auc": 0.87,
+        "confusion_matrix": {
+          "tn": 1928,
+          "fp": 4,
+          "fn": 22,
+          "tp": 46
+        },
+        "false_negatives": 22,
+        "false_positives": 4
+      },
+      "deltas_b_minus_a": {
+        "accuracy": 0.0045,
+        "precision": 0.0965,
+        "recall": 0.0589,
+        "f1": 0.0738,
+        "roc_auc": 0.0107,
+        "pr_auc": 0.1251,
+        "false_negatives": -4,
+        "false_positives": -5
+      }
+    }
+  ],
+  "best_results": {
+    "best_pr_auc": {
+      "experiment": "B",
+      "model_name": "Gradient Boosting",
+      "metrics": {
+        "accuracy": 0.987,
+        "precision": 0.92,
+        "recall": 0.6765,
+        "f1": 0.7797,
+        "roc_auc": 0.9876,
+        "pr_auc": 0.87,
+        "confusion_matrix": {
+          "tn": 1928,
+          "fp": 4,
+          "fn": 22,
+          "tp": 46
+        },
+        "false_negatives": 22,
+        "false_positives": 4
+      }
+    },
+    "best_f1": {
+      "experiment": "B",
+      "model_name": "Random Forest",
+      "metrics": {
+        "accuracy": 0.9885,
+        "precision": 0.9787,
+        "recall": 0.6765,
+        "f1": 0.8,
+        "roc_auc": 0.9622,
+        "pr_auc": 0.8468,
+        "confusion_matrix": {
+          "tn": 1931,
+          "fp": 1,
+          "fn": 22,
+          "tp": 46
+        },
+        "false_negatives": 22,
+        "false_positives": 1
+      }
+    },
+    "best_recall": {
+      "experiment": "B",
+      "model_name": "Random Forest",
+      "metrics": {
+        "accuracy": 0.9885,
+        "precision": 0.9787,
+        "recall": 0.6765,
+        "f1": 0.8,
+        "roc_auc": 0.9622,
+        "pr_auc": 0.8468,
+        "confusion_matrix": {
+          "tn": 1931,
+          "fp": 1,
+          "fn": 22,
+          "tp": 46
+        },
+        "false_negatives": 22,
+        "false_positives": 1
+      }
+    }
+  },
+  "plots": [
+    "01_pr_auc_comparison_a_vs_b.png",
+    "02_recall_f1_comparison_a_vs_b.png",
+    "03_pr_curves_a_vs_b.png",
+    "04_fp_fn_tradeoff_a_vs_b.png"
+  ]
+}

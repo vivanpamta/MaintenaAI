@@ -1,0 +1,8 @@
+# Share identical runtime ML & core versions with backend
+-r ../backend/requirements.txt
+
+# Dataset Acquisition & Visualization
+matplotlib>=3.9.0,<4.0.0
+seaborn>=0.13.2,<1.0.0
+ucimlrepo>=0.0.7,<1.0.0
+requests>=2.32.0,<3.0.0

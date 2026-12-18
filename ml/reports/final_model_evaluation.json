@@ -1,0 +1,213 @@
+{
+  "phase": "3E",
+  "model_name": "Random Forest",
+  "estimator_class": "RandomForestClassifier",
+  "hyperparameters": {
+    "bootstrap": true,
+    "ccp_alpha": 0.0,
+    "class_weight": null,
+    "criterion": "gini",
+    "max_depth": null,
+    "max_features": "sqrt",
+    "max_leaf_nodes": null,
+    "max_samples": null,
+    "min_impurity_decrease": 0.0,
+    "min_samples_leaf": 1,
+    "min_samples_split": 2,
+    "min_weight_fraction_leaf": 0.0,
+    "monotonic_cst": null,
+    "n_estimators": 100,
+    "n_jobs": -1,
+    "oob_score": false,
+    "random_state": 42,
+    "verbose": 0,
+    "warm_start": false
+  },
+  "class_weighting_strategy": "unweighted",
+  "classification_threshold": 0.29,
+  "threshold_selection_rule": [
+    "1. Higher validation F2-score (primary)",
+    "2. Higher validation PR-AUC (tie-breaker 1)",
+    "3. Higher validation precision (tie-breaker 2)"
+  ],
+  "target_column": "Machine failure",
+  "excluded_columns": [
+    "UID",
+    "Product ID",
+    "TWF",
+    "HDF",
+    "PWF",
+    "OSF",
+    "RNF"
+  ],
+  "features": {
+    "raw_input_features": [
+      "Type",
+      "Air temperature",
+      "Process temperature",
+      "Rotational speed",
+      "Torque",
+      "Tool wear"
+    ],
+    "engineered_features": [
+      "temp_diff_k",
+      "power_proxy_w"
+    ],
+    "feature_formulas": {
+      "temp_diff_k": "Process temperature - Air temperature",
+      "power_proxy_w": "Torque * Rotational speed"
+    },
+    "all_model_features": [
+      "Type",
+      "Air temperature",
+      "Process temperature",
+      "Rotational speed",
+      "Torque",
+      "Tool wear",
+      "temp_diff_k",
+      "power_proxy_w"
+    ],
+    "transformed_feature_names": [
+      "cat__Type_H",
+      "cat__Type_L",
+      "cat__Type_M",
+      "num__Air temperature",
+      "num__Process temperature",
+      "num__Rotational speed",
+      "num__Torque",
+      "num__Tool wear",
+      "num__temp_diff_k",
+      "num__power_proxy_w"
+    ]
+  },
+  "feature_importances": [
+    {
+      "feature": "num__power_proxy_w",
+      "importance": 0.252628
+    },
+    {
+      "feature": "num__Rotational speed",
+      "importance": 0.170346
+    },
+    {
+      "feature": "num__Torque",
+      "importance": 0.169359
+    },
+    {
+      "feature": "num__temp_diff_k",
+      "importance": 0.145478
+    },
+    {
+      "feature": "num__Tool wear",
+      "importance": 0.137955
+    },
+    {
+      "feature": "num__Air temperature",
+      "importance": 0.054097
+    },
+    {
+      "feature": "num__Process temperature",
+      "importance": 0.048232
+    },
+    {
+      "feature": "cat__Type_L",
+      "importance": 0.00967
+    },
+    {
+      "feature": "cat__Type_M",
+      "importance": 0.007371
+    },
+    {
+      "feature": "cat__Type_H",
+      "importance": 0.004864
+    }
+  ],
+  "dataset_path": "ml/data/raw/ai4i2020.csv",
+  "dataset_sha256": "ffc3c28f35b1a1636eacd2bf46aca0ff5e795b4a8eb934309c5819079e9b5a18",
+  "random_seed": 42,
+  "split_counts": {
+    "train_rows": 6000,
+    "train_failures": 203,
+    "validation_rows": 2000,
+    "validation_failures": 68,
+    "test_rows": 2000,
+    "test_failures": 68
+  },
+  "validation_metrics": {
+    "threshold": 0.29,
+    "accuracy": 0.9885,
+    "precision": 0.8689,
+    "recall": 0.7794,
+    "f1": 0.8217,
+    "f2": 0.7958,
+    "confusion_matrix": {
+      "tn": 1924,
+      "fp": 8,
+      "fn": 15,
+      "tp": 53
+    },
+    "false_negatives": 15,
+    "false_positives": 8,
+    "roc_auc": 0.9622,
+    "pr_auc": 0.8468
+  },
+  "final_test_metrics": {
+    "threshold": 0.29,
+    "accuracy": 0.989,
+    "precision": 0.8485,
+    "recall": 0.8235,
+    "f1": 0.8358,
+    "f2": 0.8284,
+    "confusion_matrix": {
+      "tn": 1922,
+      "fp": 10,
+      "fn": 12,
+      "tp": 56
+    },
+    "false_negatives": 12,
+    "false_positives": 10,
+    "roc_auc": 0.9638,
+    "pr_auc": 0.8656
+  },
+  "training_date_utc": "2026-12-18T10:15:01.792553+00:00",
+  "evaluation_date_utc": "2026-12-18T10:15:02.096481+00:00",
+  "environment": {
+    "python_version": "3.12.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "library_versions": {
+      "scikit-learn": "1.6.1",
+      "pandas": "2.3.3",
+      "numpy": "2.2.6",
+      "joblib": "1.6.0"
+    }
+  },
+  "artifact": {
+    "artifact_path": "backend/artifacts/best_model.joblib",
+    "artifact_sha256": "a4cdd9a9d59a4afe14d89c327f1273d5732a7281852233be8874e007d0785290",
+    "artifact_size_bytes": 1534075
+  },
+  "selection_summary": {
+    "selected_model_name": "Random Forest",
+    "estimator_class": "RandomForestClassifier",
+    "class_weighting_strategy": "unweighted",
+    "classification_threshold": 0.29,
+    "selection_rule": [
+      "1. Higher validation F2-score (primary)",
+      "2. Higher validation PR-AUC (tie-breaker 1)",
+      "3. Higher validation precision (tie-breaker 2)"
+    ],
+    "runner_up": {
+      "strategy": "unweighted",
+      "model_name": "Gradient Boosting",
+      "f2": 0.7932,
+      "pr_auc": 0.87,
+      "threshold": 0.104469
+    }
+  },
+  "plots": [
+    "01_test_confusion_matrix.png",
+    "02_test_pr_curve.png",
+    "03_test_roc_curve.png",
+    "04_validation_vs_test_comparison.png"
+  ]
+}

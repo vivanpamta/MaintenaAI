@@ -1,0 +1,19 @@
+# Web API & Validation
+fastapi>=0.115.0,<1.0.0
+uvicorn[standard]>=0.32.0,<1.0.0
+pydantic>=2.9.0,<3.0.0
+pydantic-settings>=2.6.0,<3.0.0
+
+# Database (SQLite locally + PostgreSQL support in production)
+sqlalchemy>=2.0.35,<3.0.0
+psycopg[binary]>=3.2.0,<4.0.0
+
+# ML Runtime Inference (pinned to match serialized best_model.joblib environment)
+scikit-learn==1.6.1
+pandas==2.3.3
+numpy==2.2.6
+joblib==1.6.0
+
+# Testing
+pytest>=8.3.0,<9.0.0
+httpx>=0.27.0,<1.0.0
