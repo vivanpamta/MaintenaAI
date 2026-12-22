@@ -7,8 +7,7 @@ An end-to-end predictive maintenance web application built on the **UCI AI4I 202
 ## Live Demo
 
 - **Frontend (Vercel):** https://maintena-ai.vercel.app
-- **Backend (Render):** https://maintenaai-backend.onrender.com
-- **API Documentation (Swagger UI):** https://maintenaai-backend.onrender.com/docs
+- **Backend API Documentation (Swagger UI):** https://maintenaai-backend.onrender.com/docs
 - **Health Endpoint:** https://maintenaai-backend.onrender.com/api/health
 
 *(Note: If the Render free-tier backend has spun down due to inactivity, the first request may take a few seconds to wake the service.)*
